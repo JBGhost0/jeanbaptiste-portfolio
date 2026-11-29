@@ -9,12 +9,13 @@ export type Branch = { side: 1 | -1; count: number; id: string } | null;
 type Atom = { p: THREE.Vector3; r: number; c: string };
 type BondData = { pos: THREE.Vector3; quat: THREE.Quaternion; len: number };
 
+const ACID = "#a6ff00";
+const GRAPHITE = "#1c2018";
 const UP = new THREE.Vector3(0, 1, 0);
 const tmpDir = new THREE.Vector3();
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => 1 - Math.pow(1 - x, 3);
 
-// Place un cylindre de longueur 1 entre deux points
 function setBond(m: THREE.Mesh | null, a: THREE.Vector3, b: THREE.Vector3) {
   if (!m) return;
   tmpDir.subVectors(b, a);
@@ -42,14 +43,14 @@ function buildMolecule() {
     const a = (i * Math.PI) / 3;
     const p = new THREE.Vector3(Math.cos(a) * 1.2, Math.sin(a) * 1.2, 0);
     ring.push(p);
-    atoms.push({ p, r: 0.28, c: "#7fd3ff" });
+    atoms.push({ p, r: 0.28, c: ACID });
   }
   for (let i = 0; i < 6; i++) {
     addBond(ring[i], ring[(i + 1) % 6]);
     const a = (i * Math.PI) / 3;
     const p = new THREE.Vector3(Math.cos(a) * 2.3, Math.sin(a) * 2.3, i % 2 ? 0.6 : -0.6);
     const big = i % 3 === 0;
-    atoms.push({ p, r: big ? 0.34 : 0.18, c: big ? "#dfe7f2" : "#eef3f9" });
+    atoms.push({ p, r: big ? 0.34 : 0.18, c: big ? GRAPHITE : "#6f7a64" });
     addBond(ring[i], p);
   }
   return { atoms, bonds };
@@ -71,22 +72,28 @@ function Molecule() {
       {atoms.map((a, i) => (
         <mesh key={`a${i}`} position={a.p}>
           <sphereGeometry args={[a.r, 16, 16]} />
-          <meshStandardMaterial color={a.c} roughness={0.3} metalness={0.35} />
+          <meshStandardMaterial
+            color={a.c}
+            roughness={0.15}
+            metalness={0.05}
+            emissive={a.c === ACID ? "#4a8f00" : "#000000"}
+            emissiveIntensity={0.25}
+          />
         </mesh>
       ))}
       {bonds.map((b, i) => (
         <mesh key={`b${i}`} position={b.pos} quaternion={b.quat}>
           <cylinderGeometry args={[0.05, 0.05, b.len, 6]} />
-          <meshStandardMaterial color="#8e9bb0" />
+          <meshStandardMaterial color="#3a4033" />
         </mesh>
       ))}
     </group>
   );
 }
 
-// Branche : liaison molécule -> atome central -> sous-compétences
 function BranchView({ side, count }: { side: number; count: number }) {
-  const color = side < 0 ? "#7fd3ff" : "#dfe7f2";
+  const color = side < 0 ? ACID : GRAPHITE;
+  const label = side < 0 ? "#12150f" : "#ffffff";
   const progress = useRef(0);
   const hub = useRef<THREE.Mesh>(null);
   const subs = useRef<(THREE.Mesh | null)[]>([]);
@@ -141,7 +148,7 @@ function BranchView({ side, count }: { side: number; count: number }) {
       </mesh>
       <mesh ref={hub} scale={0.001}>
         <sphereGeometry args={[0.34, 18, 18]} />
-        <meshStandardMaterial color={color} roughness={0.25} metalness={0.4} />
+        <meshStandardMaterial color={color} roughness={0.15} metalness={0.05} />
       </mesh>
       {Array.from({ length: count + 1 }, (_, k) => (
         <mesh key={`bd${k}`} ref={(m) => { bonds.current[k] = m; }} visible={false}>
@@ -152,9 +159,9 @@ function BranchView({ side, count }: { side: number; count: number }) {
       {subsT.map((_, k) => (
         <mesh key={`s${k}`} ref={(m) => { subs.current[k] = m; }} scale={0.001}>
           <sphereGeometry args={[0.3, 18, 18]} />
-          <meshStandardMaterial color={color} roughness={0.3} metalness={0.3} />
+          <meshStandardMaterial color={color} roughness={0.2} metalness={0.05} />
           <Html center style={{ pointerEvents: "none" }}>
-            <div style={{ color: "#050810", fontWeight: 700, fontSize: 11 }}>{k + 1}</div>
+            <div style={{ color: label, fontWeight: 700, fontSize: 11 }}>{k + 1}</div>
           </Html>
         </mesh>
       ))}
@@ -169,7 +176,7 @@ export default function Molecule3D({ branch = null }: { branch?: Branch }) {
       gl={{ antialias: false, powerPreference: "low-power" }}
       camera={{ position: [0, 0, 11], fov: 45 }}
     >
-      <ambientLight intensity={0.9} />
+      <ambientLight intensity={1.1} />
       <directionalLight position={[4, 4, 6]} intensity={2.2} />
       <Molecule />
       {branch && <BranchView key={branch.id} side={branch.side} count={branch.count} />}

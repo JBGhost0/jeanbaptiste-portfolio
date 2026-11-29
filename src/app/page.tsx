@@ -28,7 +28,7 @@ export default function Home() {
         <Gallery />
         <Hobbies />
         <Contact />
-        <footer className="border-t border-white/5 py-8 text-center font-mono text-xs text-muted">
+        <footer className="border-t border-ink/10 py-8 text-center font-mono text-xs text-muted">
           © 2026 Jean-Baptiste Mahougnon DADA
         </footer>
       </main>

@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #050810;
-  --fg: #eef3f9;
-  --muted: #8e9bb0;
-  --lime: #7fd3ff;   /* accent principal (bleu ciel) */
-  --amber: #d5deea;  /* accent secondaire (argent) */
+  --bg: #f3f5ee;
+  --fg: #12150f;
+  --muted: #5d6556;
+  --lime: #2f6f00;   /* vert foncé : texte et traits */
+  --amber: #2a2e25;  /* graphite : second accent */
+  --acid: #a6ff00;   /* vert acide : surfaces */
+  --ink: #12150f;
 }
 
 /* Lecture simple : blanc et argent */
@@ -13,11 +15,11 @@
   --bg: #eef2f7;
   --fg: #1b222c;
   --muted: #626f80;
-  --lime: #3f5069;   /* accent acier */
-  --amber: #98a3b3;  /* argent */
+  --lime: #3f5069;
+  --amber: #98a3b3;
+  --acid: #3f5069;
+  --ink: #1b222c;
 }
-[data-simple="true"] ::selection { color: #fff; }
-[data-simple="true"] .bg-lime.text-black { color: #fff; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -25,6 +27,8 @@
   --color-muted: var(--muted);
   --color-lime: var(--lime);
   --color-amber: var(--amber);
+  --color-acid: var(--acid);
+  --color-ink: var(--ink);
   --font-sans: var(--font-inter);
   --font-display: var(--font-space);
   --font-mono: var(--font-jb);
@@ -38,7 +42,9 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-::selection { background: var(--lime); color: #000; }
+::selection { background: var(--acid); color: #000; }
+[data-simple="true"] ::selection { color: #fff; }
+[data-simple="true"] .bg-acid.text-black { color: #fff; }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(40px); }
@@ -46,26 +52,33 @@ body {
 }
 .rise { opacity: 0; animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
 
-/* Texte chrome */
-.chrome-text {
-  background: linear-gradient(180deg, #ffffff 0%, #a9bdd3 52%, #eef5ff 100%);
+/* Titres */
+.chrome-text { color: var(--fg); }
+[data-simple="true"] .chrome-text {
+  background: linear-gradient(180deg, #2b3544 0%, #8d99aa 48%, #3a4658 52%, #aab5c5 100%);
   -webkit-background-clip: text; background-clip: text;
   color: transparent; -webkit-text-fill-color: transparent;
 }
-[data-simple="true"] .chrome-text {
-  background-image: linear-gradient(180deg, #2b3544 0%, #8d99aa 48%, #3a4658 52%, #aab5c5 100%);
+.hl { background: linear-gradient(transparent 58%, var(--acid) 58%); padding: 0 0.08em; }
+[data-simple="true"] .hl { background: none; color: var(--lime); }
+
+/* Code-barres décoratif */
+.barcode {
+  display: inline-block;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px);
+  opacity: 0.65;
 }
 
-/* Verre */
+/* Carte « poster tech » */
 .glass {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid var(--ink);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 4px 4px 0 var(--acid);
 }
-.glass-hover { transition: border-color 0.3s, transform 0.3s; }
-.glass-hover:hover { border-color: color-mix(in srgb, var(--lime) 55%, transparent); transform: translateY(-2px); }
+.glass-hover { transition: transform 0.25s, box-shadow 0.25s; }
+.glass-hover:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--acid); }
 
 /* Formes liquides */
 @keyframes morph {
@@ -84,19 +97,35 @@ body {
 .liquid-btn { position: relative; overflow: hidden; isolation: isolate; transition: color 0.4s; display: inline-block; text-align: center; }
 .liquid-btn::before {
   content: ""; position: absolute; left: -10%; right: -10%; top: 0; height: 220%;
-  background: var(--lime); border-radius: 45% 55% 0 0 / 18% 18% 0 0;
+  background: var(--acid); border-radius: 45% 55% 0 0 / 18% 18% 0 0;
   transform: translateY(100%); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); z-index: -1;
 }
 .liquid-btn:hover::before { transform: translateY(-12%); }
 .liquid-btn:hover { color: #000; }
+[data-simple="true"] .liquid-btn:hover { color: #fff; }
 
 /* Carte inclinable */
 .tilt { transition: transform 0.2s ease-out; }
 .tilt::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 50%);
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.45), transparent 50%);
 }
 .tilt:hover::after { opacity: 1; }
+
+/* ---------- Slime ---------- */
+.slime { transform-origin: center; animation: slimey 7s ease-in-out infinite; }
+.slime-host:hover .slime { animation-duration: 2.2s; }
+@keyframes slimey {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  33% { transform: scale(1.02, 0.985) rotate(0.4deg); }
+  66% { transform: scale(0.99, 1.02) rotate(-0.4deg); }
+}
+.slime path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.slime .s-shadow path { stroke: #4fa000; stroke-width: 15px; }
+.slime .s-body path { stroke: #a6ff00; stroke-width: 11px; }
+.slime .s-hi path { stroke: #ffffff; stroke-width: 2.5px; opacity: 0.8; }
+.slime .s-hi { transform: translate(-0.5px, -0.5px); }
+[data-simple="true"] .slime { display: none; }
 
 /* ---------- Animations des passe-temps ---------- */
 @keyframes floaty {
@@ -160,10 +189,9 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow: inset 0 1px 0 #fff, 0 14px 40px -20px rgba(40, 60, 90, 0.35);
 }
-[data-simple="true"] .liquid-btn:hover { color: #fff; }
+[data-simple="true"] .glass-hover:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 #fff, 0 14px 40px -20px rgba(40, 60, 90, 0.35); }
+[data-simple="true"] .barcode { opacity: 0.3; }
 [data-simple="true"] body { font-size: 1.05rem; line-height: 1.7; }
-[data-simple="true"] [class*="border-white"] { border-color: rgba(70, 90, 120, 0.2); }
-[data-simple="true"] [class*="bg-white"] { background-color: rgba(255, 255, 255, 0.7); }
 
 /* ---------- Liquide versé (changement de thème) ---------- */
 .pour {
@@ -183,7 +211,7 @@ body {
 .pour-body { position: absolute; left: 0; right: 0; top: 80px; bottom: 80px; background: var(--c); }
 .pour-body::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(100deg, transparent 0 18%, rgba(255, 255, 255, 0.22) 26%, transparent 38%, transparent 62%, rgba(255, 255, 255, 0.12) 70%, transparent 80%);
+  background: linear-gradient(100deg, transparent 0 18%, rgba(255, 255, 255, 0.28) 26%, transparent 38%, transparent 62%, rgba(255, 255, 255, 0.14) 70%, transparent 80%);
 }
 .pour-wave { position: absolute; left: 0; width: 100%; height: 80px; overflow: hidden; }
 .pour-wave.top { top: 0; transform: scaleY(-1); }

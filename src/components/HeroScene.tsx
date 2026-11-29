@@ -3,7 +3,6 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
-// Générateur pseudo-aléatoire (résultat identique à chaque rendu)
 function rng(seed: number) {
   return () => {
     seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
@@ -20,8 +19,8 @@ function Helix({ count }: { count: number }) {
     const rand = rng(42);
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
-    const lime = new THREE.Color("#b6ff3c");
-    const amber = new THREE.Color("#ffb547");
+    const acid = new THREE.Color("#8fe000");
+    const graphite = new THREE.Color("#1c2018");
     const turns = 3, height = 7, radius = 1.3;
 
     for (let i = 0; i < count; i++) {
@@ -44,7 +43,7 @@ function Helix({ count }: { count: number }) {
       positions[i * 3 + 1] = y + (rand() - 0.5) * n;
       positions[i * 3 + 2] = z + (rand() - 0.5) * n;
 
-      const c = kind === 0 ? lime : kind === 1 ? amber : lime.clone().lerp(amber, rand());
+      const c = kind === 0 ? acid : kind === 1 ? graphite : acid.clone().lerp(graphite, rand());
       colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
     }
     return { positions, colors };
@@ -71,12 +70,11 @@ function Helix({ count }: { count: number }) {
           <bufferAttribute attach="attributes-color" args={[colors, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          size={0.045}
+          size={0.07}
           vertexColors
           transparent
-          opacity={0.9}
+          opacity={0.95}
           depthWrite={false}
-          blending={THREE.AdditiveBlending}
           sizeAttenuation
         />
       </points>
@@ -85,7 +83,6 @@ function Helix({ count }: { count: number }) {
 }
 
 export default function HeroScene() {
-  // Moins de particules sur petit écran ou PC modeste
   const count = useMemo(() => {
     const weak = navigator.hardwareConcurrency <= 4 || window.innerWidth < 768;
     return weak ? 900 : 2200;

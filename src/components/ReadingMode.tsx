@@ -5,12 +5,11 @@ type ReadingCtx = { simple: boolean; toggle: (x?: number, y?: number) => void };
 const Ctx = createContext<ReadingCtx>({ simple: false, toggle: () => {} });
 export const useReading = () => useContext(Ctx);
 
-// Trois couches versées l'une après l'autre. La dernière = couleur de fond du nouveau thème.
+// Trois couches versées l'une après l'autre. La dernière = fond du nouveau thème.
 const LIQUID = {
   simple: ["#ffffff", "#c3cddb", "#eef2f7"],
-  dark: ["#bfe6ff", "#5fb8ea", "#050810"],
+  dark: ["#e2ff8f", "#a6ff00", "#f3f5ee"],
 };
-// Gouttes : [position %, largeur px, longueur px]
 const DRIPS: [number, number, number][] = [
   [8, 16, 150], [19, 11, 230], [31, 20, 120], [44, 13, 270],
   [57, 18, 170], [69, 12, 240], [81, 22, 140], [92, 14, 200],
@@ -83,7 +82,7 @@ export function ReadingProvider({ children }: { children: ReactNode }) {
     if (reduced || x === undefined || y === undefined) { apply(next); return; }
     busy.current = true;
     setPour({ to: next });
-    setTimeout(() => apply(next), 1600);   // écran entièrement recouvert : le thème change
+    setTimeout(() => apply(next), 1600);
     setTimeout(() => { setPour(null); busy.current = false; }, 3000);
   };
 
@@ -104,9 +103,9 @@ export function ModeToggle() {
         toggle(r.left + r.width / 2, r.top + r.height / 2);
       }}
       aria-pressed={simple}
-      className="glass fixed bottom-5 right-5 z-[90] flex items-center gap-2 rounded-full px-4 py-2.5 text-sm transition hover:border-lime/60"
+      className="glass fixed bottom-5 right-5 z-[90] flex items-center gap-2 rounded-full px-4 py-2.5 text-sm"
     >
-      <span className={`h-2 w-2 rounded-full ${simple ? "bg-amber" : "bg-lime"}`} />
+      <span className="h-2.5 w-2.5 rounded-full border border-ink bg-acid" />
       {simple ? "Mode animé" : "Lecture simple"}
     </button>
   );
@@ -157,14 +156,14 @@ export function Ambient() {
         className="absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px)",
+            "linear-gradient(rgba(18,21,15,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(18,21,15,.06) 1px,transparent 1px)",
           backgroundSize: "56px 56px",
-          maskImage: "radial-gradient(ellipse at center,#000 30%,transparent 80%)",
+          maskImage: "radial-gradient(ellipse at center,#000 30%,transparent 85%)",
         }}
       />
-      <div className="blob" style={blob({ left: "-10%", top: "10%", background: "radial-gradient(circle,rgba(127,211,255,.14),transparent 65%)" })} />
-      <div className="blob" style={blob({ right: "-15%", top: "45%", animationDelay: "-8s", background: "radial-gradient(circle,rgba(200,215,235,.10),transparent 65%)" })} />
-      <div className="blob" style={blob({ left: "20%", bottom: "-25%", animationDelay: "-15s", background: "radial-gradient(circle,rgba(127,211,255,.08),transparent 65%)" })} />
+      <div className="blob" style={blob({ left: "-10%", top: "10%", background: "radial-gradient(circle,rgba(166,255,0,.30),transparent 65%)" })} />
+      <div className="blob" style={blob({ right: "-15%", top: "45%", animationDelay: "-8s", background: "radial-gradient(circle,rgba(120,210,0,.18),transparent 65%)" })} />
+      <div className="blob" style={blob({ left: "20%", bottom: "-25%", animationDelay: "-15s", background: "radial-gradient(circle,rgba(166,255,0,.22),transparent 65%)" })} />
     </div>
   );
 }
