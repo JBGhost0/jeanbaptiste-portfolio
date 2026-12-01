@@ -5,8 +5,9 @@ import * as THREE from "three";
 
 export type Branch = { side: 1 | -1; count: number; id: string } | null;
 
-const ACID = "#b6ff1a";
-const SILVER = "#dde4ec";
+const LIME = "#b6ff3c";
+const AMBER = "#ffb547";
+const WHITE = "#e8efe9";
 const UP = new THREE.Vector3(0, 1, 0);
 const tmp = new THREE.Vector3();
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
@@ -41,14 +42,14 @@ function build() {
     const t = (i * Math.PI) / 3;
     const p = new THREE.Vector3(Math.cos(t) * 1.2, Math.sin(t) * 1.2, 0);
     ring.push(p);
-    atoms.push({ p, r: 0.28, c: ACID });
+    atoms.push({ p, r: 0.28, c: LIME });
   }
   for (let i = 0; i < 6; i++) {
     add(ring[i], ring[(i + 1) % 6]);
     const t = (i * Math.PI) / 3;
     const p = new THREE.Vector3(Math.cos(t) * 2.3, Math.sin(t) * 2.3, i % 2 ? 0.6 : -0.6);
     const big = i % 3 === 0;
-    atoms.push({ p, r: big ? 0.34 : 0.19, c: SILVER });
+    atoms.push({ p, r: big ? 0.34 : 0.18, c: big ? AMBER : WHITE });
     add(ring[i], p);
   }
   return { atoms, bonds };
@@ -68,20 +69,14 @@ function Molecule() {
     <group ref={group} scale={0.72}>
       {atoms.map((a, i) => (
         <mesh key={`a${i}`} position={a.p}>
-          <sphereGeometry args={[a.r, 18, 18]} />
-          <meshStandardMaterial
-            color={a.c}
-            roughness={0.15}
-            metalness={a.c === ACID ? 0.1 : 0.5}
-            emissive={a.c === ACID ? "#4f8f00" : "#5b6775"}
-            emissiveIntensity={0.3}
-          />
+          <sphereGeometry args={[a.r, 16, 16]} />
+          <meshStandardMaterial color={a.c} roughness={0.3} metalness={0.2} />
         </mesh>
       ))}
       {bonds.map((b, i) => (
         <mesh key={`b${i}`} position={b.pos} quaternion={b.quat}>
           <cylinderGeometry args={[0.05, 0.05, b.len, 6]} />
-          <meshStandardMaterial color="#8d9a8a" />
+          <meshStandardMaterial color="#8a9a8f" />
         </mesh>
       ))}
     </group>
@@ -90,7 +85,7 @@ function Molecule() {
 
 // Branche : une liaison sort de la molécule, vers un atome central, puis les sous-compétences
 function BranchView({ side, count }: { side: number; count: number }) {
-  const color = side < 0 ? ACID : "#7fd3ff";
+  const color = side < 0 ? LIME : AMBER;
   const progress = useRef(0);
   const hub = useRef<THREE.Mesh>(null);
   const subs = useRef<(THREE.Mesh | null)[]>([]);
@@ -141,7 +136,7 @@ function BranchView({ side, count }: { side: number; count: number }) {
       </mesh>
       <mesh ref={hub} scale={0.001}>
         <sphereGeometry args={[0.34, 18, 18]} />
-        <meshStandardMaterial color={color} roughness={0.15} emissive={color} emissiveIntensity={0.2} />
+        <meshStandardMaterial color={color} roughness={0.25} metalness={0.3} />
       </mesh>
       {Array.from({ length: count + 1 }, (_, k) => (
         <mesh key={`bd${k}`} ref={(m) => { bonds.current[k] = m; }} visible={false}>
@@ -152,7 +147,7 @@ function BranchView({ side, count }: { side: number; count: number }) {
       {subsT.map((_, k) => (
         <mesh key={`s${k}`} ref={(m) => { subs.current[k] = m; }} scale={0.001}>
           <sphereGeometry args={[0.3, 18, 18]} />
-          <meshStandardMaterial color={color} roughness={0.2} emissive={color} emissiveIntensity={0.2} />
+          <meshStandardMaterial color={color} roughness={0.3} metalness={0.25} />
         </mesh>
       ))}
     </group>
@@ -167,9 +162,8 @@ export default function MoleculeScene({ branch = null }: { branch?: Branch }) {
       camera={{ position: [0, 0, 11], fov: 45 }}
       style={{ touchAction: "pan-y" }}
     >
-      <ambientLight intensity={1.1} />
-      <directionalLight position={[4, 4, 6]} intensity={2.4} />
-      <pointLight position={[-5, -3, 4]} intensity={25} color="#b6ff1a" distance={16} />
+      <ambientLight intensity={0.9} />
+      <directionalLight position={[4, 4, 6]} intensity={2.2} />
       <Molecule />
       {branch && <BranchView key={branch.id} side={branch.side} count={branch.count} />}
     </Canvas>

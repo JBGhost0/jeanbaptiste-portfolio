@@ -7,6 +7,7 @@ export const content = {
   about: {
     lead: "Technicien agronome en nutrition et transformation alimentaire, je conçois aussi des boutiques en ligne, des applications et des jeux. Mon fil conducteur : relier le vivant et le numérique.",
     more: "De la ferme à la cuisine, de l'atelier de transformation à l'éditeur de code, j'ai appris à produire, transformer, puis construire. J'applique aujourd'hui cette double expertise à des projets concrets, avec la rigueur du terrain et la logique du développeur.",
+    chips: ["22 ans", "Bénin", "Agronomie × Code", "Curieux de science"],
     stats: [
       { big: "22", small: "ans" },
       { big: "Bénin", small: "basé au" },
