@@ -5,14 +5,8 @@ export const img = (p: string) => (process.env.NEXT_PUBLIC_BASE ?? "") + p;
 
 export const content = {
   about: {
-    lead: "Technicien agronome en nutrition et transformation alimentaire, je conçois aussi des boutiques en ligne, des applications et des jeux. Mon fil conducteur : relier le vivant et le numérique.",
-    more: "De la ferme à la cuisine, de l'atelier de transformation à l'éditeur de code, j'ai appris à produire, transformer, puis construire. J'applique aujourd'hui cette double expertise à des projets concrets, avec la rigueur du terrain et la logique du développeur.",
-    chips: ["22 ans", "Bénin", "Agronomie × Code", "Curieux de science"],
-    stats: [
-      { big: "22", small: "ans" },
-      { big: "Bénin", small: "basé au" },
-      { big: "2", small: "métiers : agro et code" },
-    ],
+    lead: "Technicien agronome en nutrition et transformation alimentaire & développeur web",
+    more: "De l'atelier de transformation à l'éditeur de code, j'ai appris à produire, transformer, puis construire. J'applique aujourd'hui cette double expertise à des projets concrets, avec la rigueur du terrain et la logique du développeur.",
   },
 
   skills: {
@@ -36,10 +30,6 @@ export const content = {
         { name: "Bases de nutrition", text: "Besoins nutritionnels humains et animaux, équilibre des apports." },
         { name: "Formulation", text: "Composition de rations et de recettes selon l'objectif visé." },
         { name: "Valeurs nutritionnelles", text: "Lecture et interprétation des compositions d'un produit." },
-      ]},
-      { name: "Cuisine et pâtisserie", summary: "Du savoir-faire local à l'international", items: [
-        { name: "Cuisine gastronomique", text: "Plats béninois et étrangers, techniques de cuisine professionnelle." },
-        { name: "Pâtisserie", text: "Préparations et techniques de base de la pâtisserie." },
       ]},
     ],
     dev: [
@@ -131,9 +121,7 @@ export const content = {
   gallery: [
     { title: "Élevage avicole", image: "" },
     { title: "Ferme familiale", image: "" },
-    { title: "Cuisine et pâtisserie", image: "" },
     { title: "Compost et engrais", image: "" },
-    { title: "Pisciculture", image: "" },
   ],
 
   hobbies: [

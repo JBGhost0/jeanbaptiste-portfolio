@@ -1,9 +1,10 @@
 const links: [string, string][] = [
-  ["À propos", "#apropos"],
+  ["Profil", "#profil"],
   ["Compétences", "#competences"],
   ["Parcours", "#parcours"],
   ["Expérience", "#experience"],
   ["Projets", "#projets"],
+  ["Réalisations", "#realisations"],
   ["Passe-temps", "#passe-temps"],
   ["Contact", "#contact"],
 ];
@@ -11,8 +12,8 @@ const links: [string, string][] = [
 export default function Nav() {
   return (
     <header className="nav">
-      <nav className="navin">
-        <a href="#accueil" className="logo">JB<span className="lime">.</span></a>
+      <nav className="navin" aria-label="Navigation principale">
+        <a href="#accueil" className="brand">J.-B. Mahougnon DADA</a>
         <ul>
           {links.map(([label, href]) => (
             <li key={href}><a href={href}>{label}</a></li>
