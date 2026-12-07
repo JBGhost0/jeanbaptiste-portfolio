@@ -5,7 +5,7 @@ export const img = (p: string) => (process.env.NEXT_PUBLIC_BASE ?? "") + p;
 
 export const content = {
   // Ta photo (idéalement détourée, format carré). Exemple : photo: img("/photos/jb.jpg")
-  profile: { photo: "" },
+   profile: { photo: img("/photos/jb.jpg") },
 
   about: {
     lead: "Technicien agronome en nutrition et transformation alimentaire & développeur web",
