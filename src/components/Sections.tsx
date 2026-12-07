@@ -65,20 +65,7 @@ export function Hero() {
   );
 }
 
-export function Marquee() {
-  const words = [...skills.agro.map((g) => g.name), ...skills.dev.map((g) => g.name), "Projets", "Terrain"];
-  const run = words.map((w, i) => (
-    <span key={i}>{w.toUpperCase()}<i className="spark" /></span>
-  ));
-  return (
-    <div className="marquee" aria-hidden>
-      <div className="track">
-        <div>{run}</div>
-        <div>{run}</div>
-      </div>
-    </div>
-  );
-}
+
 
 /* ---------- Projets (mis en avant) ---------- */
 function NetArt() {

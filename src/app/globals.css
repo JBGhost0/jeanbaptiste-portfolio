@@ -109,13 +109,7 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.05; }
 @keyframes twirl { to { transform: rotate(360deg); } }
 @media (min-width: 900px) { .herogrid { grid-template-columns: 1.15fr 1fr; } }
 
-/* Bandeau défilant */
-.marquee { background: var(--orange); color: #fff; overflow: hidden; padding: 14px 0; width: 104%; margin-left: -2%; transform: rotate(-1.2deg); position: relative; z-index: 2; }
-.track { display: flex; width: max-content; animation: marq 36s linear infinite; }
-.track > div { display: flex; flex: none; }
-.track span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font: 700 1.7rem var(--font-cond), sans-serif; letter-spacing: 0.04em; white-space: nowrap; }
-.track .spark { color: var(--yellow); width: 0.7em; height: 0.7em; }
-@keyframes marq { to { transform: translateX(-50%); } }
+
 
 /* ---------- Projets ---------- */
 .pgrid { display: grid; gap: 16px; }
@@ -218,7 +212,7 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.05; }
 .foot { padding: 28px 16px; background: var(--ink); color: rgba(255, 255, 255, 0.7); text-align: center; font-size: 0.8rem; }
 
 @media print {
-  .nav, .marquee, .form, .actions { display: none; }
+  .nav, .form, .actions { display: none; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .band { padding: 24pt 0; break-inside: avoid-page; }
 }
