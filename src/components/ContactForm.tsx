@@ -11,19 +11,10 @@ export default function ContactForm() {
   };
   return (
     <form onSubmit={send} className="form">
-      <label>
-        <span>Nom</span>
-        <input name="name" required autoComplete="name" />
-      </label>
-      <label>
-        <span>E-mail</span>
-        <input name="email" type="email" required autoComplete="email" />
-      </label>
-      <label>
-        <span>Message</span>
-        <textarea name="message" required rows={5} />
-      </label>
-      <button type="submit" className="btn primary">Envoyer</button>
+      <label><span>Nom</span><input name="name" required autoComplete="name" /></label>
+      <label><span>E-mail</span><input name="email" type="email" required autoComplete="email" /></label>
+      <label><span>Message</span><textarea name="message" required rows={5} /></label>
+      <button type="submit" className="btn fill">Envoyer</button>
     </form>
   );
 }

@@ -1,22 +1,21 @@
 import Nav from "@/components/Nav";
-import { Hero, Profile, Skills, Journey, Experience, Projects, Gallery, Hobbies, Contact } from "@/components/Sections";
+import { Hero, Marquee, Projects, Gallery, Experience, Skills, Journey, Contact } from "@/components/Sections";
 
 export default function Home() {
   return (
     <>
       <Nav />
-      <main className="page">
+      <main>
         <Hero />
-        <Profile />
-        <Skills />
-        <Journey />
-        <Experience />
+        <Marquee />
         <Projects />
         <Gallery />
-        <Hobbies />
+        <Experience />
+        <Skills />
+        <Journey />
         <Contact />
       </main>
-      <footer className="foot">© 2026 Jean-Baptiste Mahougnon DADA</footer>
+      <footer className="foot">© 2026 Jean-Baptiste Mahougnon DADA · Technicien agronome & développeur web</footer>
     </>
   );
 }
